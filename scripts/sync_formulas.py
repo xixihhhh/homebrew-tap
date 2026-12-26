@@ -2,7 +2,8 @@
 """Sync Homebrew Formulas with latest GitHub Releases.
 
 Supports both multi-platform binary formulas (e.g. xixihhhh/muxgate) and
-single-tarball Node CLI formulas (xixihhhh/mcptape, xixihhhh/uiproof, xixihhhh/cutbridge).
+single-tarball Node CLI formulas (xixihhhh/nodereel, xixihhhh/screenforge,
+xixihhhh/mcptape, xixihhhh/uiproof, xixihhhh/cutbridge).
 
 Zero third-party dependencies. Reads SHA256SUMS.txt first when present,
 falling back to GitHub Release asset `digest` (sha256:...) or streaming download.
@@ -26,6 +27,20 @@ FORMULAS_DIR = ROOT / "Formula"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 TARGETS = [
+    {
+        "formula": "nodereel",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/nodereel",
+        "checksums_asset": "SHA256SUMS.txt",
+        "asset_template": "nodereel-{version}.tgz",
+    },
+    {
+        "formula": "screenforge",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/screenforge",
+        "checksums_asset": "SHA256SUMS.txt",
+        "asset_template": "screenforge-{version}.tgz",
+    },
     {
         "formula": "muxgate",
         "kind": "multi-platform",

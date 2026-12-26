@@ -6,10 +6,12 @@ Official Homebrew Tap (Formulas & Casks) for open-source, local-first AI develop
 
 ---
 
-## Available Formulas (CLI — macOS & Linux) / 命令行工具
+## Available Formulas (CLI — macOS & Linux) / 命令行与本地工作室
 
 | Formula | Project | Description | Runtime / Platforms | Version | License |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `nodereel` | **[NodeReel](https://github.com/xixihhhh/nodereel)** | Local-first multimodal node workflow OS (42+ nodes, SQLite + SHA-256 CAS cache, local FFmpeg, CSV batch matrix & 10-tool MCP) / 本地优先多模态节点工作流操作系统 | Node.js · macOS & Linux | `0.1.0` | MIT |
+| `screenforge` | **[ScreenForge](https://github.com/xixihhhh/screenforge)** | Open-source cross-platform Screen Studio (120Hz spring auto-zoom 5-track NLE, 1-click silence cut, FCPXML v1.10, 4K 60fps FFmpeg & 8-tool MCP) / 跨平台开源 Screen Studio | Node.js · macOS & Linux | `0.1.0` | MIT |
 | `muxgate` | **[MuxGate](https://github.com/xixihhhh/muxgate)** | Single-binary async multimodal media gateway with OpenAI `/v1/images/generations` proxy, SHA-256 cache, vault & budget guard / 开源多模态 AI 媒体网关 | Pure Go · macOS & Linux (arm64/x64) | `0.3.0` | MIT |
 | `mcptape` | **[MCPTape](https://github.com/xixihhhh/mcptape)** | Token-Diet proxy, Auto-Patch Config Doctor, offline HTML audit reports, policy firewall & DevTools for MCP / MCP 流量示波器、配置体检与参数防火墙 | Node.js · macOS & Linux | `0.3.0` | MIT |
 | `uiproof` | **[UIProof](https://github.com/xixihhhh/uiproof)** | Visual verification CLI & MCP server with dual-theme light/dark CDP proof, 4-viewport responsive matrix & WCAG contrast audit / AI 编程 Agent 视觉验收引擎 | Node.js · macOS & Linux | `0.3.0` | MIT |
@@ -32,11 +34,18 @@ Official Homebrew Tap (Formulas & Casks) for open-source, local-first AI develop
 ### One-line install / 一行安装
 
 ```bash
+# Heavyweight Local Studios (macOS & Linux)
+brew install xixihhhh/tap/nodereel
+brew install xixihhhh/tap/screenforge
+
 # DevTools CLI Formulas (macOS & Linux)
 brew install xixihhhh/tap/muxgate
 brew install xixihhhh/tap/mcptape
 brew install xixihhhh/tap/uiproof
 brew install xixihhhh/tap/cutbridge
+
+# Install all 6 Formulas in one line
+brew install xixihhhh/tap/nodereel screenforge mcptape muxgate uiproof cutbridge
 
 # macOS Desktop Casks (Apple Silicon)
 brew install --cask xixihhhh/tap/clipforge
@@ -47,21 +56,21 @@ brew install --cask xixihhhh/tap/hotclip
 
 ```bash
 brew tap xixihhhh/tap
-brew install muxgate mcptape uiproof cutbridge
+brew install nodereel screenforge muxgate mcptape uiproof cutbridge
 brew install --cask clipforge hotclip
 ```
 
 ### Upgrade / 升级
 
 ```bash
-brew upgrade muxgate mcptape uiproof cutbridge
+brew upgrade nodereel screenforge muxgate mcptape uiproof cutbridge
 brew upgrade --cask clipforge hotclip
 ```
 
 ### Uninstall / 卸载
 
 ```bash
-brew uninstall muxgate mcptape uiproof cutbridge
+brew uninstall nodereel screenforge muxgate mcptape uiproof cutbridge
 
 # Keep local project data / 保留本地项目数据
 brew uninstall --cask clipforge hotclip
@@ -87,8 +96,8 @@ xattr -cr /Applications/HotClip.app
 
 ## Automatic Release Sync / 自动版本同步
 
-This tap runs [`.github/workflows/sync-releases.yml`](./.github/workflows/sync-releases.yml) daily (and via manual dispatch) using [`scripts/sync_casks.py`](./scripts/sync_casks.py) and [`scripts/sync_formulas.py`](./scripts/sync_formulas.py) to read the latest GitHub Release versions and official SHA256 digests from `xixihhhh/muxgate`, `xixihhhh/mcptape`, `xixihhhh/uiproof`, `xixihhhh/cutbridge`, `xixihhhh/clipforge`, and `xixihhhh/hotclip`, validate Ruby syntax, and commit updates automatically.
+This tap runs [`.github/workflows/sync-releases.yml`](./.github/workflows/sync-releases.yml) daily (and via manual dispatch) using [`scripts/sync_casks.py`](./scripts/sync_casks.py) and [`scripts/sync_formulas.py`](./scripts/sync_formulas.py) to read the latest GitHub Release versions and official SHA256 digests from `xixihhhh/nodereel`, `xixihhhh/screenforge`, `xixihhhh/muxgate`, `xixihhhh/mcptape`, `xixihhhh/uiproof`, `xixihhhh/cutbridge`, `xixihhhh/clipforge`, and `xixihhhh/hotclip`, validate Ruby syntax, and commit updates automatically.
 
 ## License
 
-Tap definitions and sync scripts in this repository are licensed under the [MIT License](./LICENSE). Each installed application remains governed by its own upstream license (MIT for MuxGate, MCPTape, UIProof, and CutBridge; AGPL-3.0 for ClipForge and HotClip).
+Tap definitions and sync scripts in this repository are licensed under the [MIT License](./LICENSE). Each installed application remains governed by its own upstream license (MIT for NodeReel, ScreenForge, MuxGate, MCPTape, UIProof, and CutBridge; AGPL-3.0 for ClipForge and HotClip).
