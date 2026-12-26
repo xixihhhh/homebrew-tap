@@ -1,4 +1,4 @@
-name: Sync Casks with Latest Releases
+name: Sync Casks and Formulas with Latest Releases
 
 on:
   schedule:
@@ -26,23 +26,35 @@ jobs:
           python-version: "3.12"
 
       - name: Sync Cask versions and SHA256 digests
-        id: sync
+        id: sync_casks
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/sync_casks.py
 
-      - name: Validate Ruby Cask syntax
-        run: ruby -c Casks/*.rb
+      - name: Sync Formula versions and SHA256 digests
+        id: sync_formulas
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_formulas.py
 
-      - name: Commit and push updated casks
-        if: steps.sync.outputs.changed == 'true'
+      - name: Validate Ruby Formula and Cask syntax
+        run: ruby -c Formula/*.rb Casks/*.rb
+
+      - name: Commit and push updated packages
+        if: steps.sync_casks.outputs.changed == 'true' || steps.sync_formulas.outputs.changed == 'true'
         run: |
-          if git diff --quiet Casks/; then
+          if git diff --quiet Casks/ Formula/; then
             echo "No effective changes to commit."
             exit 0
           fi
+          SUMMARY=""
+          for part in "${{ steps.sync_casks.outputs.summary }}" "${{ steps.sync_formulas.outputs.summary }}"; do
+            if [ -n "$part" ]; then
+              SUMMARY="${SUMMARY:+${SUMMARY}, }${part}"
+            fi
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/*.rb
-          git commit -m "chore(cask): update ${{ steps.sync.outputs.summary }}"
+          git add Casks/*.rb Formula/*.rb
+          git commit -m "chore(tap): update ${SUMMARY:-packages}"
           git push
