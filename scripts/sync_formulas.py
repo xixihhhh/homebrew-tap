@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Sync Homebrew Formulas with latest GitHub Releases (e.g. xixihhhh/muxgate).
+"""Sync Homebrew Formulas with latest GitHub Releases.
+
+Supports both multi-platform binary formulas (e.g. xixihhhh/muxgate) and
+single-tarball Node CLI formulas (xixihhhh/mcptape, xixihhhh/uiproof, xixihhhh/cutbridge).
 
 Zero third-party dependencies. Reads SHA256SUMS.txt first when present,
 falling back to GitHub Release asset `digest` (sha256:...) or streaming download.
@@ -25,6 +28,7 @@ SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 TARGETS = [
     {
         "formula": "muxgate",
+        "kind": "multi-platform",
         "repo": "xixihhhh/muxgate",
         "checksums_asset": "SHA256SUMS.txt",
         "platforms": [
@@ -33,6 +37,24 @@ TARGETS = [
             {"key": "linux_arm64", "asset_template": "muxgate_{version}_linux_arm64.tar.gz"},
             {"key": "linux_amd64", "asset_template": "muxgate_{version}_linux_amd64.tar.gz"},
         ],
+    },
+    {
+        "formula": "mcptape",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/mcptape",
+        "asset_template": "mcptape-{version}.tgz",
+    },
+    {
+        "formula": "uiproof",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/uiproof",
+        "asset_template": "uiproof-{version}.tgz",
+    },
+    {
+        "formula": "cutbridge",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/cutbridge",
+        "asset_template": "cutbridge-{version}.tgz",
     },
 ]
 
@@ -108,7 +130,7 @@ def extract_sha256(
     raise RuntimeError(f"Asset {name} has no valid sha256 digest in SHA256SUMS or GitHub API")
 
 
-def update_formula_file(
+def update_multi_platform_formula(
     path: Path,
     new_version: str,
     platform_updates: Dict[str, Tuple[str, str]],
@@ -152,6 +174,41 @@ def update_formula_file(
     return True, old_version
 
 
+def update_npm_tarball_formula(
+    path: Path,
+    new_url: str,
+    new_sha: str,
+    dry_run: bool,
+) -> Tuple[bool, str]:
+    content = path.read_text(encoding="utf-8")
+    url_match = re.search(r'^(\s*url\s+")([^"]+)(")', content, flags=re.MULTILINE)
+    if not url_match:
+        raise RuntimeError(f"Could not find url line in {path}")
+    old_url = url_match.group(2)
+    old_ver_match = re.search(r"-([0-9]+\.[0-9]+\.[0-9]+)\.tgz$", old_url)
+    old_version = old_ver_match.group(1) if old_ver_match else old_url
+
+    pattern = re.compile(
+        r'^(\s*url\s+")https://github\.com/[^"]+\.tgz(")\n'
+        r'(\s*sha256\s+")[0-9a-fA-F]{64}(")',
+        flags=re.MULTILINE,
+    )
+    updated, count = pattern.subn(
+        rf"\g<1>{new_url}\g<2>\n\g<3>{new_sha}\g<4>",
+        content,
+        count=1,
+    )
+    if count != 1:
+        raise RuntimeError(f"Could not locate .tgz url/sha256 block in {path}")
+
+    if updated == content:
+        return False, old_version
+
+    if not dry_run:
+        path.write_text(updated, encoding="utf-8")
+    return True, old_version
+
+
 def write_github_output(updates: List[str]) -> None:
     output_path = os.environ.get("GITHUB_OUTPUT")
     if not output_path:
@@ -175,6 +232,7 @@ def main() -> int:
     for target in TARGETS:
         formula_name = target["formula"]
         repo = target["repo"]
+        kind = target["kind"]
         formula_path = FORMULAS_DIR / f"{formula_name}.rb"
         if not formula_path.exists():
             print(f"[error] missing formula file: {formula_path}", file=sys.stderr)
@@ -208,30 +266,48 @@ def main() -> int:
                         file=sys.stderr,
                     )
 
-        platform_updates: Dict[str, Tuple[str, str]] = {}
-        missing_asset = False
-        for plat in target["platforms"]:
-            expected_name = plat["asset_template"].format(version=version)
+        if kind == "npm-tarball":
+            expected_name = target["asset_template"].format(version=version)
             asset: Optional[Dict] = asset_by_name.get(expected_name)
             if not asset:
                 print(
                     f"[warn] {repo} {tag} missing expected asset {expected_name}; skipping update",
                     file=sys.stderr,
                 )
-                missing_asset = True
-                break
+                continue
             sha256 = extract_sha256(
                 asset, checksums=checksums, allow_download=not args.no_download_fallback
             )
             download_url = f"https://github.com/{repo}/releases/download/{tag}/{expected_name}"
-            platform_updates[plat["key"]] = (download_url, sha256)
+            changed, old_ver = update_npm_tarball_formula(
+                formula_path, download_url, sha256, dry_run=args.dry_run
+            )
+        else:
+            platform_updates: Dict[str, Tuple[str, str]] = {}
+            missing_asset = False
+            for plat in target["platforms"]:
+                expected_name = plat["asset_template"].format(version=version)
+                asset = asset_by_name.get(expected_name)
+                if not asset:
+                    print(
+                        f"[warn] {repo} {tag} missing expected asset {expected_name}; skipping update",
+                        file=sys.stderr,
+                    )
+                    missing_asset = True
+                    break
+                sha256 = extract_sha256(
+                    asset, checksums=checksums, allow_download=not args.no_download_fallback
+                )
+                download_url = f"https://github.com/{repo}/releases/download/{tag}/{expected_name}"
+                platform_updates[plat["key"]] = (download_url, sha256)
 
-        if missing_asset:
-            continue
+            if missing_asset:
+                continue
 
-        changed, old_ver = update_formula_file(
-            formula_path, version, platform_updates, dry_run=args.dry_run
-        )
+            changed, old_ver = update_multi_platform_formula(
+                formula_path, version, platform_updates, dry_run=args.dry_run
+            )
+
         if changed:
             prefix = "[dry-run] would update" if args.dry_run else "[updated]"
             print(f"{prefix} formula/{formula_name}: {old_ver} -> {version}")
