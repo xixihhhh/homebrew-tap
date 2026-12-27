@@ -1,8 +1,8 @@
 class Screenforge < Formula
   desc "Cross-platform screen studio with spring auto-zoom NLE, FFmpeg & MCP"
   homepage "https://xixihhhh.github.io/screenforge/"
-  url "https://github.com/xixihhhh/screenforge/releases/download/v0.1.0/screenforge-0.1.0.tgz"
-  sha256 "e56c6db1d7d38289287e1dc622973f188cb68099ec0a974482dbe69bad4162b8"
+  url "https://github.com/xixihhhh/screenforge/releases/download/v0.2.0/screenforge-0.2.0.tgz"
+  sha256 "59aa5f5d21b2b750b89eee2530f4e091097bbd26b32aa78a0b2067998bfbc14a"
   license "MIT"
 
   livecheck do
@@ -10,6 +10,7 @@ class Screenforge < Formula
     strategy :github_latest
   end
 
+  depends_on "ffmpeg"
   depends_on "node"
 
   def install

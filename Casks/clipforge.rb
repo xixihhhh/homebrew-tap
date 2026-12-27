@@ -1,8 +1,8 @@
 cask "clipforge" do
   arch arm: "arm64"
 
-  version "0.13.2"
-  sha256 "2f7f408db62db280a8f1df31034dfe147e3a6d8655ac25789ec6e32f67f8db01"
+  version "0.13.3"
+  sha256 "1bee35be1414c8f985a68dd8f04c3c20d9df70a32223d4d615b977b7c28cabe7"
 
   url "https://github.com/xixihhhh/clipforge/releases/download/v#{version}/ClipForge-#{version}-#{arch}.dmg",
       verified: "github.com/xixihhhh/clipforge/"
@@ -30,9 +30,8 @@ cask "clipforge" do
   ]
 
   caveats <<~EOS
-    ClipForge is currently unsigned (no Apple Developer ID notarization yet).
-    If macOS Gatekeeper blocks the first launch, either:
-      1. Right-click /Applications/ClipForge.app and choose "Open", or
-      2. Run: xattr -cr /Applications/ClipForge.app
+    This release has no verified Apple notarization.
+    Check the release source and the DMG SHA-256 before opening the app.
+    If Gatekeeper blocks launch, review the warning before proceeding.
   EOS
 end

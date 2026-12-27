@@ -1,8 +1,8 @@
 class Nodereel < Formula
   desc "Local-first multimodal node workflow OS, SQLite CAS engine & MCP"
   homepage "https://xixihhhh.github.io/nodereel/"
-  url "https://github.com/xixihhhh/nodereel/releases/download/v0.1.0/nodereel-0.1.0.tgz"
-  sha256 "41b9ccb9b692288e61106891c9f256ea6ed287c5a2182bb0e98baa8c87eeddd6"
+  url "https://github.com/xixihhhh/nodereel/releases/download/v0.2.0/nodereel-0.2.0.tgz"
+  sha256 "7076acbaf8400714456f40b95aa43a2ed4c3fdfd527d2c4025dd9d4a057c4368"
   license "MIT"
 
   livecheck do
@@ -10,6 +10,7 @@ class Nodereel < Formula
     strategy :github_latest
   end
 
+  depends_on "ffmpeg"
   depends_on "node"
 
   def install

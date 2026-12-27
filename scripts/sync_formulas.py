@@ -3,9 +3,9 @@
 
 Supports both multi-platform binary formulas (e.g. xixihhhh/muxgate) and
 single-tarball Node CLI formulas (xixihhhh/nodereel, xixihhhh/screenforge,
-xixihhhh/mcptape, xixihhhh/uiproof, xixihhhh/cutbridge).
+xixihhhh/mcptape, xixihhhh/uiproof, xixihhhh/cutbridge, xixihhhh/taskproof, xixihhhh/revcut).
 
-Zero third-party dependencies. Reads SHA256SUMS.txt first when present,
+Zero third-party dependencies. Reads the configured SHA256SUMS or SHA256SUMS.txt file when present,
 falling back to GitHub Release asset `digest` (sha256:...) or streaming download.
 """
 
@@ -27,6 +27,19 @@ FORMULAS_DIR = ROOT / "Formula"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
 TARGETS = [
+    {
+        "formula": "taskproof",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/taskproof",
+        "checksums_asset": "SHA256SUMS",
+        "asset_template": "taskproof-{version}.tgz",
+    },
+    {
+        "formula": "revcut",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/revcut",
+        "asset_template": "revcut-{version}.tgz",
+    },
     {
         "formula": "nodereel",
         "kind": "npm-tarball",

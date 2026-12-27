@@ -1,0 +1,20 @@
+name: Verify tap
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate all formula and cask files
+        run: |
+          for file in Formula/*.rb Casks/*.rb; do ruby -c "$file"; done
+      - name: Check published assets, digests and sync coverage
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/check_releases.py

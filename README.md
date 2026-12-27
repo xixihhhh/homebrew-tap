@@ -1,103 +1,80 @@
-# Homebrew Tap for xixihhhh Studio (`xixihhhh/homebrew-tap`)
+# xixihhhh Studio · Homebrew tap
 
-Official Homebrew Tap (Formulas & Casks) for open-source, local-first AI developer tools and desktop apps by [xixihhhh](https://github.com/xixihhhh) ([Studio Hub](https://xixihhhh.github.io/)).
+[Studio](https://xixihhhh.github.io/) · [中文目录](https://xixihhhh.github.io/zh.html) · [Windows packages](https://github.com/xixihhhh/scoop-bucket)
 
-[xixihhhh 开源工具矩阵](https://xixihhhh.github.io/zh.html)的官方 Homebrew 仓库，包含 macOS / Linux CLI Formula 与 macOS 桌面应用 Cask。
+Install an individual command with its [fully qualified tap name](https://docs.brew.sh/Taps). Try a local agent task in an empty directory.
 
----
-
-## Available Formulas (CLI — macOS & Linux) / 命令行与本地工作室
-
-| Formula | Project | Description | Runtime / Platforms | Version | License |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `nodereel` | **[NodeReel](https://github.com/xixihhhh/nodereel)** | Local-first multimodal node workflow OS (42+ nodes, SQLite + SHA-256 CAS cache, local FFmpeg, CSV batch matrix & 10-tool MCP) / 本地优先多模态节点工作流操作系统 | Node.js · macOS & Linux | `0.1.0` | MIT |
-| `screenforge` | **[ScreenForge](https://github.com/xixihhhh/screenforge)** | Open-source cross-platform Screen Studio (120Hz spring auto-zoom 5-track NLE, 1-click silence cut, FCPXML v1.10, 4K 60fps FFmpeg & 8-tool MCP) / 跨平台开源 Screen Studio | Node.js · macOS & Linux | `0.1.0` | MIT |
-| `muxgate` | **[MuxGate](https://github.com/xixihhhh/muxgate)** | Single-binary async multimodal media gateway with OpenAI `/v1/images/generations` proxy, SHA-256 cache, vault & budget guard / 开源多模态 AI 媒体网关 | Pure Go · macOS & Linux (arm64/x64) | `0.3.0` | MIT |
-| `mcptape` | **[MCPTape](https://github.com/xixihhhh/mcptape)** | Token-Diet proxy, Auto-Patch Config Doctor, offline HTML audit reports, policy firewall & DevTools for MCP / MCP 流量示波器、配置体检与参数防火墙 | Node.js · macOS & Linux | `0.3.0` | MIT |
-| `uiproof` | **[UIProof](https://github.com/xixihhhh/uiproof)** | Visual verification CLI & MCP server with dual-theme light/dark CDP proof, 4-viewport responsive matrix & WCAG contrast audit / AI 编程 Agent 视觉验收引擎 | Node.js · macOS & Linux | `0.3.0` | MIT |
-| `cutbridge` | **[CutBridge](https://github.com/xixihhhh/cutbridge)** | Universal NLE timeline converter, exact rational frame-rate conform engine, ripple editor & MCP server / 跨剪辑软件时间线互转与帧率整形工具 | Node.js · macOS & Linux | `0.3.0` | MIT |
-
-## Available Casks (macOS Apple Silicon Desktop Apps) / 桌面应用
-
-| Cask | Application | Description | Version | License |
-| :--- | :--- | :--- | :--- | :--- |
-| `clipforge` | **[ClipForge](https://github.com/xixihhhh/clipforge)** | Local-first AI e-commerce & UGC short-video factory / 本地 AI 带货短视频工厂 | `0.13.2` | AGPL-3.0 |
-| `hotclip` | **[HotClip](https://github.com/xixihhhh/hotclip)** | Local-first open-source AI highlight clipper / 本地开源 AI 直播切片工具 | `0.39.0` | AGPL-3.0 |
-
-> Looking for **[Dramake](https://github.com/xixihhhh/ai-short-drama-skill)** (AI short-drama director skill)? Install it via `npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en` (or `--skill dramake` for Chinese).
-> Windows users can install MuxGate, ClipForge, and HotClip via **[xixihhhh/scoop-bucket](https://github.com/xixihhhh/scoop-bucket)**.
-
----
-
-## Quick Install / 快速安装
-
-### One-line install / 一行安装
-
-```bash
-# Heavyweight Local Studios (macOS & Linux)
-brew install xixihhhh/tap/nodereel
-brew install xixihhhh/tap/screenforge
-
-# DevTools CLI Formulas (macOS & Linux)
-brew install xixihhhh/tap/muxgate
-brew install xixihhhh/tap/mcptape
-brew install xixihhhh/tap/uiproof
-brew install xixihhhh/tap/cutbridge
-
-# Install all 6 Formulas in one line
-brew install xixihhhh/tap/nodereel screenforge mcptape muxgate uiproof cutbridge
-
-# macOS Desktop Casks (Apple Silicon)
-brew install --cask xixihhhh/tap/clipforge
-brew install --cask xixihhhh/tap/hotclip
+```sh
+brew install xixihhhh/tap/taskproof
+taskproof demo
 ```
 
-### Or tap first / 或先订阅 Tap
+TaskProof compares the requested viewer role with the stored permission. For a multilingual editing sample, run the following and inspect `lesson/plan.json` before confirming any replacement recordings.
 
-```bash
-brew tap xixihhhh/tap
-brew install nodereel screenforge muxgate mcptape uiproof cutbridge
-brew install --cask clipforge hotclip
+```sh
+brew install xixihhhh/tap/revcut
+revcut demo --out lesson
 ```
 
-### Upgrade / 升级
+## Eight formulas for macOS and Linux · 八个命令行工具
 
-```bash
-brew upgrade nodereel screenforge muxgate mcptape uiproof cutbridge
-brew upgrade --cask clipforge hotclip
+| Formula | Release | First use |
+| --- | --- | --- |
+| [taskproof](Formula/taskproof.rb) | [0.1.0](https://github.com/xixihhhh/taskproof/releases/tag/v0.1.0) | Verify a saved state and its evidence · 验证任务结果 |
+| [revcut](Formula/revcut.rb) | [0.1.0](https://github.com/xixihhhh/revcut/releases/tag/v0.1.0) | Review subtitles and dubbing after a recut · 多语改版复核 |
+| [nodereel](Formula/nodereel.rb) | [0.2.0](https://github.com/xixihhhh/nodereel/releases/tag/v0.2.0) | Validate a local media graph · 校验节点工作流 |
+| [screenforge](Formula/screenforge.rb) | [0.2.0](https://github.com/xixihhhh/screenforge/releases/tag/v0.2.0) | Export a recording or editing timeline · 录屏与工程导出 |
+| [cutbridge](Formula/cutbridge.rb) | [0.4.0](https://github.com/xixihhhh/cutbridge/releases/tag/v0.4.0) | Convert timelines and flag lost effects · 时间线转换与保真检查 |
+| [muxgate](Formula/muxgate.rb) | [0.4.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.4.0) | Inspect a simulated media job · 模拟媒体任务 |
+| [mcptape](Formula/mcptape.rb) | [0.3.0](https://github.com/xixihhhh/mcptape/releases/tag/v0.3.0) | Audit an MCP configuration · 检查 MCP 配置 |
+| [uiproof](Formula/uiproof.rb) | [0.3.0](https://github.com/xixihhhh/uiproof/releases/tag/v0.3.0) | Compare browser states · 对照浏览器页面 |
+
+The Ruby definitions carry the current package versions and SHA-256 values. MuxGate uses native arm64 or x86_64 binaries. The other seven commands use Node.js. RevCut, ScreenForge and NodeReel also install FFmpeg for local media work. UIProof needs an available Chromium-based browser for capture.
+
+选择所需工具即可。一次安装全部命令行工具时，每一项都使用完整名称。网页模拟和接入真实模型的费用不同，使用付费服务前请核对项目配置。
+
+```sh
+brew install xixihhhh/tap/taskproof xixihhhh/tap/revcut xixihhhh/tap/nodereel xixihhhh/tap/screenforge xixihhhh/tap/cutbridge xixihhhh/tap/muxgate xixihhhh/tap/mcptape xixihhhh/tap/uiproof
 ```
 
-### Uninstall / 卸载
+## Desktop apps · 仅限 Apple Silicon Mac
 
-```bash
-brew uninstall nodereel screenforge muxgate mcptape uiproof cutbridge
+| Cask | Release | Package |
+| --- | --- | --- |
+| [clipforge](Casks/clipforge.rb) | [0.13.3](https://github.com/xixihhhh/clipforge/releases/tag/v0.13.3) | ClipForge-0.13.3-arm64.dmg |
+| [hotclip](Casks/hotclip.rb) | [0.39.1](https://github.com/xixihhhh/hotclip/releases/tag/v0.39.1) | HotClip-0.39.1-mac-arm64.dmg |
 
-# Keep local project data / 保留本地项目数据
-brew uninstall --cask clipforge hotclip
-
-# Remove app and local Application Support data / 彻底清理应用与本地数据
-brew uninstall --cask --zap clipforge hotclip
+```sh
+brew install --cask xixihhhh/tap/clipforge xixihhhh/tap/hotclip
 ```
 
----
+These builds do not provide Apple Developer ID notarization. [ClipForge](https://github.com/xixihhhh/clipforge/blob/v0.13.3/.github/workflows/release.yml) describes its build as unsigned. [HotClip](https://github.com/xixihhhh/hotclip/blob/v0.39.1/README.md) uses ad hoc signing. A matching digest shows that the downloaded bytes match the pinned file. It cannot authenticate the developer or establish that the app is safe. If Gatekeeper blocks launch, stop and review [Apple’s guidance](https://support.apple.com/en-us/102445).
 
-## First Launch on macOS (Gatekeeper) / 首次打开提示
+这两款桌面包均未提供 Apple 开发者公证。手动下载时，在文件所在目录计算 SHA-256，逐字对照上表对应的 Cask 和发布页。摘要不符请停止安装。系统警告需要单独核查，勿批量移除隔离标记。
 
-The desktop casks (`ClipForge` & `HotClip`) are currently distributed without Apple Developer ID notarization. If macOS displays *"cannot be opened because the developer cannot be verified"* or *"is damaged"*, run:
-
-两款桌面应用目前尚未接入 Apple Developer ID 公证。如果 macOS 首次启动拦截，请右键应用选择「打开」，或在终端执行：
-
-```bash
-xattr -cr /Applications/ClipForge.app
-xattr -cr /Applications/HotClip.app
+```sh
+shasum -a 256 ClipForge-0.13.3-arm64.dmg
+shasum -a 256 HotClip-0.39.1-mac-arm64.dmg
 ```
 
----
+## Maintenance · 维护
 
-## Automatic Release Sync / 自动版本同步
+```sh
+brew update
+brew upgrade xixihhhh/tap/taskproof
+brew uninstall xixihhhh/tap/taskproof
+brew uninstall --cask xixihhhh/tap/hotclip
+```
 
-This tap runs [`.github/workflows/sync-releases.yml`](./.github/workflows/sync-releases.yml) daily (and via manual dispatch) using [`scripts/sync_casks.py`](./scripts/sync_casks.py) and [`scripts/sync_formulas.py`](./scripts/sync_formulas.py) to read the latest GitHub Release versions and official SHA256 digests from `xixihhhh/nodereel`, `xixihhhh/screenforge`, `xixihhhh/muxgate`, `xixihhhh/mcptape`, `xixihhhh/uiproof`, `xixihhhh/cutbridge`, `xixihhhh/clipforge`, and `xixihhhh/hotclip`, validate Ruby syntax, and commit updates automatically.
+Run only the command you need. The examples remove the package without requesting a purge of local projects.
 
-## License
+The [release workflow](.github/workflows/sync-releases.yml) tracks [formulas](scripts/sync_formulas.py) and [casks](scripts/sync_casks.py). The [verification workflow](.github/workflows/ci.yml) checks Ruby syntax and compares all published download URLs and hashes against their tagged release assets. To review locally, run these from the repository root.
 
-Tap definitions and sync scripts in this repository are licensed under the [MIT License](./LICENSE). Each installed application remains governed by its own upstream license (MIT for NodeReel, ScreenForge, MuxGate, MCPTape, UIProof, and CutBridge; AGPL-3.0 for ClipForge and HotClip).
+```sh
+python3 scripts/sync_formulas.py --dry-run --no-download-fallback
+python3 scripts/sync_casks.py --dry-run --no-download-fallback
+python3 scripts/check_releases.py
+brew style Formula/*.rb Casks/*.rb
+```
+
+[MIT](LICENSE) covers the tap definitions and scripts. The command-line projects use MIT. ClipForge and HotClip use AGPL-3.0-only.

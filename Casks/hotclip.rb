@@ -1,8 +1,8 @@
 cask "hotclip" do
   arch arm: "arm64"
 
-  version "0.39.0"
-  sha256 "4d7996bc503cdc92c82558e373669e384302827ac17629e619a2a51dd6a29406"
+  version "0.39.1"
+  sha256 "b105768fd1f0d7e82e7dda621b8bdfe636b397317b7e646bc780af88c54c27e1"
 
   url "https://github.com/xixihhhh/hotclip/releases/download/v#{version}/HotClip-#{version}-mac-#{arch}.dmg",
       verified: "github.com/xixihhhh/hotclip/"
@@ -30,9 +30,8 @@ cask "hotclip" do
   ]
 
   caveats <<~EOS
-    HotClip is currently ad-hoc signed (no Apple Developer ID notarization yet).
-    If macOS Gatekeeper blocks the first launch, either:
-      1. Right-click /Applications/HotClip.app and choose "Open", or
-      2. Run: xattr -cr /Applications/HotClip.app
+    This release has no verified Apple notarization.
+    Check the release source and the DMG SHA-256 before opening the app.
+    If Gatekeeper blocks launch, review the warning before proceeding.
   EOS
 end
