@@ -20,14 +20,14 @@ revcut demo --out lesson
 
 | Formula | Release | First use |
 | --- | --- | --- |
-| [taskproof](Formula/taskproof.rb) | [0.2.0](https://github.com/xixihhhh/taskproof/releases/tag/v0.2.0) | Verify a saved state and its evidence · 验证任务结果 |
-| [revcut](Formula/revcut.rb) | [0.2.0](https://github.com/xixihhhh/revcut/releases/tag/v0.2.0) | Review subtitles and dubbing after a recut · 多语改版复核 |
-| [nodereel](Formula/nodereel.rb) | [0.3.0](https://github.com/xixihhhh/nodereel/releases/tag/v0.3.0) | Validate a local media graph · 校验节点工作流 |
-| [screenforge](Formula/screenforge.rb) | [0.3.0](https://github.com/xixihhhh/screenforge/releases/tag/v0.3.0) | Export a recording or editing timeline · 录屏与工程导出 |
-| [cutbridge](Formula/cutbridge.rb) | [0.5.0](https://github.com/xixihhhh/cutbridge/releases/tag/v0.5.0) | Convert timelines and flag lost effects · 时间线转换与保真检查 |
-| [muxgate](Formula/muxgate.rb) | [0.5.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.5.0) | Inspect a simulated media job · 模拟媒体任务 |
-| [mcptape](Formula/mcptape.rb) | [0.3.0](https://github.com/xixihhhh/mcptape/releases/tag/v0.3.0) | Audit an MCP configuration · 检查 MCP 配置 |
-| [uiproof](Formula/uiproof.rb) | [0.3.0](https://github.com/xixihhhh/uiproof/releases/tag/v0.3.0) | Compare browser states · 对照浏览器页面 |
+| [taskproof](Formula/taskproof.rb) | [0.3.0](https://github.com/xixihhhh/taskproof/releases/tag/v0.3.0) | Embed a challenge and inspect the saved result · 嵌入实训卡片，核对保存结果 |
+| [revcut](Formula/revcut.rb) | [0.3.0](https://github.com/xixihhhh/revcut/releases/tag/v0.3.0) | Review dialogue and mix music and effects · 复核多语台词和闪避混音 |
+| [nodereel](Formula/nodereel.rb) | [0.4.0](https://github.com/xixihhhh/nodereel/releases/tag/v0.4.0) | Run a local template or check a ComfyUI graph · 试跑模板，预检 ComfyUI 工作流 |
+| [screenforge](Formula/screenforge.rb) | [0.4.0](https://github.com/xixihhhh/screenforge/releases/tag/v0.4.0) | Frame a demo and check encoder and voice levels · 核对录屏编码器与人声音量 |
+| [cutbridge](Formula/cutbridge.rb) | [0.6.0](https://github.com/xixihhhh/cutbridge/releases/tag/v0.6.0) | Open the audio sync report and export markers · 查看音画同步报告并导出标记 |
+| [muxgate](Formula/muxgate.rb) | [0.6.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.6.0) | Simulate a media job and pause new submissions · 模拟媒体任务，暂停新订单 |
+| [mcptape](Formula/mcptape.rb) | [0.4.0](https://github.com/xixihhhh/mcptape/releases/tag/v0.4.0) | Export OTLP spans and compare prompt prefixes · 导出 OTLP 记录，定位前缀差异 |
+| [uiproof](Formula/uiproof.rb) | [0.4.0](https://github.com/xixihhhh/uiproof/releases/tag/v0.4.0) | Compare themes and check layout shifts · 对照明暗主题与布局偏移 |
 
 The Ruby definitions carry the current package versions and SHA-256 values. MuxGate uses native arm64 or x86_64 binaries. The other seven commands use Node.js. RevCut, CutBridge, ScreenForge and NodeReel also install FFmpeg for local media work. CutBridge uses FFmpeg and ffprobe to check audio in an exported file with `verify-sync`. UIProof needs an available Chromium-based browser for capture.
 
@@ -41,8 +41,8 @@ brew install xixihhhh/tap/taskproof xixihhhh/tap/revcut xixihhhh/tap/nodereel xi
 
 | Cask | Release | Package |
 | --- | --- | --- |
-| [clipforge](Casks/clipforge.rb) | [0.14.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.14.0) | ClipForge-0.14.0-arm64.dmg |
-| [hotclip](Casks/hotclip.rb) | [0.40.0](https://github.com/xixihhhh/hotclip/releases/tag/v0.40.0) | HotClip-0.40.0-mac-arm64.dmg |
+| [clipforge](Casks/clipforge.rb) | [0.15.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.15.0) | ClipForge-0.15.0-arm64.dmg |
+| [hotclip](Casks/hotclip.rb) | [0.41.1](https://github.com/xixihhhh/hotclip/releases/tag/v0.41.1) | HotClip-0.41.1-mac-arm64.dmg |
 
 ```sh
 brew install --cask xixihhhh/tap/clipforge xixihhhh/tap/hotclip
@@ -53,8 +53,8 @@ Apple Developer ID notarization has not been verified for these builds. A matchi
 这两款桌面包尚未核实 Apple 开发者公证。手动下载时，在文件所在目录计算 SHA-256，逐字对照上表对应的 Cask 和发布页。摘要不符请停止安装。系统警告需要单独核查，勿批量移除隔离标记。
 
 ```sh
-shasum -a 256 ClipForge-0.14.0-arm64.dmg
-shasum -a 256 HotClip-0.40.0-mac-arm64.dmg
+shasum -a 256 ClipForge-0.15.0-arm64.dmg
+shasum -a 256 HotClip-0.41.1-mac-arm64.dmg
 ```
 
 ## Maintenance · 维护
@@ -68,7 +68,7 @@ brew uninstall --cask xixihhhh/tap/hotclip
 
 Run only the command you need. The examples remove the package without requesting a purge of local projects.
 
-The [release workflow](.github/workflows/sync-releases.yml) tracks [formulas](scripts/sync_formulas.py) and [casks](scripts/sync_casks.py). The [verification workflow](.github/workflows/ci.yml) checks Ruby syntax and compares all published download URLs and hashes against their tagged release assets. TaskProof installs its runtime dependencies from the SHA-256-pinned [lockfile for v0.2.0](https://github.com/xixihhhh/taskproof/blob/v0.2.0/package-lock.json). Homebrew passes its standard local npm flags, including the minimum release age for version selection and disabled install scripts. npm ci uses the exact versions and integrity hashes already recorded in the lockfile. The age filter does not reselect those pinned versions. The smoke test runs the invitation example in a temporary directory.
+The [release workflow](.github/workflows/sync-releases.yml) tracks [formulas](scripts/sync_formulas.py) and [casks](scripts/sync_casks.py). The [verification workflow](.github/workflows/ci.yml) checks Ruby syntax and compares all published download URLs and hashes against their tagged release assets. TaskProof installs its runtime dependencies from the SHA-256-pinned [lockfile for v0.3.0](https://github.com/xixihhhh/taskproof/blob/v0.3.0/package-lock.json). Homebrew passes its standard local npm flags, including the minimum release age for version selection and disabled install scripts. npm ci uses the exact versions and integrity hashes already recorded in the lockfile. The age filter does not reselect those pinned versions. The smoke test runs the invitation example in a temporary directory.
 
 TaskProof 使用同一发行标签下的依赖锁文件，校验文件摘要并按锁定版本安装，保留 Homebrew 的依赖选择参数。安装时不会从版本范围重新挑选依赖。可在仓库根目录执行以下检查。
 
