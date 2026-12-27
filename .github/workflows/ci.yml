@@ -30,7 +30,7 @@ jobs:
   install:
     if: github.event_name != 'pull_request'
     needs: check
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     timeout-minutes: 35
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
