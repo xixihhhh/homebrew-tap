@@ -1,8 +1,8 @@
 class Taskproof < Formula
   desc "Verify software tasks against saved state and action evidence"
   homepage "https://xixihhhh.github.io/taskproof/"
-  url "https://github.com/xixihhhh/taskproof/releases/download/v0.2.0/taskproof-0.2.0.tgz"
-  sha256 "0ae4043cea3fcc6887d4dc9e54d8f52be05b5b7a4e2872af0feff70d464990be"
+  url "https://github.com/xixihhhh/taskproof/releases/download/v0.3.0/taskproof-0.3.0.tgz"
+  sha256 "09b18b8183cfebe23eae87f8b4fa1d2587675df836dbdde8ce4f0fa3a1a25dbe"
   license "MIT"
 
   livecheck do
@@ -13,8 +13,8 @@ class Taskproof < Formula
   depends_on "node"
 
   resource "npm-lock" do
-    url "https://raw.githubusercontent.com/xixihhhh/taskproof/v0.2.0/package-lock.json"
-    sha256 "4cff642352f1d2beab13c0ec1a677bb6157d7b06e9b3a83d0bc89155eb0dae4a"
+    url "https://raw.githubusercontent.com/xixihhhh/taskproof/v0.3.0/package-lock.json"
+    sha256 "207952ebcd0e94003b342373396182324da3534fdf190164f8f3cee57c9fdc4c"
   end
 
   def install

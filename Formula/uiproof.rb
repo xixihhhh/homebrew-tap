@@ -1,8 +1,8 @@
 class Uiproof < Formula
   desc "Visual verification CLI & MCP server for AI coding agents"
   homepage "https://xixihhhh.github.io/uiproof/"
-  url "https://github.com/xixihhhh/uiproof/releases/download/v0.3.0/uiproof-0.3.0.tgz"
-  sha256 "4e5a816a5dee82ce1cc28944d3681c09d4b7997794b4c747be1e143345027c16"
+  url "https://github.com/xixihhhh/uiproof/releases/download/v0.4.0/uiproof-0.4.0.tgz"
+  sha256 "5b693be371a9f06570bb394caf691cc778d6d92fd41b7a218831912d59720af7"
   license "MIT"
 
   livecheck do

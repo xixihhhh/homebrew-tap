@@ -1,8 +1,8 @@
 class Cutbridge < Formula
   desc "Universal NLE timeline converter, conform engine & MCP server"
   homepage "https://xixihhhh.github.io/cutbridge/"
-  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.5.0/cutbridge-0.5.0.tgz"
-  sha256 "21b740947a209efedfec0407c41fd171d2e1d47d2a48f74d1a53c09169b781a0"
+  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.6.0/cutbridge-0.6.0.tgz"
+  sha256 "642ab90252e1d811ecdb8891ac555b29c2caf176c88b276d41b9278fb33163b8"
   license "MIT"
 
   livecheck do
