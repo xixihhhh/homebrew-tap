@@ -30,7 +30,11 @@ jobs:
   install:
     if: github.event_name != 'pull_request'
     needs: check
-    runs-on: macos-26-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-26-intel]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
@@ -40,15 +44,49 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install and test the formulas from this checkout
+      - name: Enable the runner's preinstalled Linuxbrew
+        if: runner.os == 'Linux'
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+      - name: Load the exact commit from this checkout
         run: |
           set -euo pipefail
+          brew --version
           brew tap xixihhhh/tap "$GITHUB_WORKSPACE"
           test "$(git -C "$(brew --repository xixihhhh/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          brew trust --tap xixihhhh/tap
+      # New Node and FFmpeg bottles are available on Linux but not Intel macOS.
+      - name: Install and test every formula
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
           for file in Formula/*.rb; do
             formula="xixihhhh/tap/$(basename "$file" .rb)"
             brew install --formula "$formula"
             brew test "$formula"
           done
-      - name: Load both desktop casks with the installed Homebrew
-        run: brew info --cask --json=v2 xixihhhh/tap/clipforge xixihhhh/tap/hotclip
+      - name: Install and test the native macOS binary
+        if: runner.os == 'macOS'
+        run: |
+          brew install --formula xixihhhh/tap/muxgate
+          brew test xixihhhh/tap/muxgate
+      - name: Fetch both Apple Silicon casks and verify each app without launching it
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          for name in clipforge hotclip; do
+            cask="xixihhhh/tap/$name"
+            brew fetch --retry --cask --arch=arm "$cask"
+            image=$(brew --cache --cask --arch=arm "$cask")
+            hdiutil verify "$image"
+            (
+              mount_point=$(mktemp -d)
+              hdiutil attach "$image" -readonly -nobrowse -noautoopen -mountpoint "$mount_point"
+              trap 'hdiutil detach "$mount_point"' EXIT
+              app=$(awk -F'"' '/^  app "/ { print $2 }' "Casks/$name.rb")
+              expected=$(awk -F'"' '/^  version "/ { print $2 }' "Casks/$name.rb")
+              actual=$(plutil -extract CFBundleShortVersionString raw -o - "$mount_point/$app/Contents/Info.plist")
+              test -n "$expected"
+              test "$actual" = "$expected"
+              echo "$app $actual verified"
+            )
+          done
