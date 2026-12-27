@@ -1,11 +1,10 @@
 cask "hotclip" do
   arch arm: "arm64"
 
-  version "0.39.1"
-  sha256 "b105768fd1f0d7e82e7dda621b8bdfe636b397317b7e646bc780af88c54c27e1"
+  version "0.40.0"
+  sha256 "dcf9346c995748e18eafd4e571a99f05ef89431fe01796b38939292993174ccc"
 
-  url "https://github.com/xixihhhh/hotclip/releases/download/v#{version}/HotClip-#{version}-mac-#{arch}.dmg",
-      verified: "github.com/xixihhhh/hotclip/"
+  url "https://github.com/xixihhhh/hotclip/releases/download/v#{version}/HotClip-#{version}-mac-#{arch}.dmg"
   name "HotClip"
   desc "Local-first AI highlight clipper for podcasts, livestreams, and long videos"
   homepage "https://xixihhhh.github.io/hotclip/"

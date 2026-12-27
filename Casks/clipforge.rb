@@ -1,11 +1,10 @@
 cask "clipforge" do
   arch arm: "arm64"
 
-  version "0.13.3"
-  sha256 "1bee35be1414c8f985a68dd8f04c3c20d9df70a32223d4d615b977b7c28cabe7"
+  version "0.14.0"
+  sha256 "606db8aca108c163d24b3f5c9a1f0cda4a849be3f42e13358d1b18b9e36b6080"
 
-  url "https://github.com/xixihhhh/clipforge/releases/download/v#{version}/ClipForge-#{version}-#{arch}.dmg",
-      verified: "github.com/xixihhhh/clipforge/"
+  url "https://github.com/xixihhhh/clipforge/releases/download/v#{version}/ClipForge-#{version}-#{arch}.dmg"
   name "ClipForge"
   desc "Local-first AI e-commerce and UGC short-video factory"
   homepage "https://xixihhhh.github.io/clipforge/"

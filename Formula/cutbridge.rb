@@ -1,8 +1,8 @@
 class Cutbridge < Formula
   desc "Universal NLE timeline converter, conform engine & MCP server"
   homepage "https://xixihhhh.github.io/cutbridge/"
-  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.4.0/cutbridge-0.4.0.tgz"
-  sha256 "ed766ffb6c1fd9cdc6b0819250ce1ce39d1d731433ea749f85e82003b71b19b9"
+  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.5.0/cutbridge-0.5.0.tgz"
+  sha256 "21b740947a209efedfec0407c41fd171d2e1d47d2a48f74d1a53c09169b781a0"
   license "MIT"
 
   livecheck do
@@ -10,6 +10,7 @@ class Cutbridge < Formula
     strategy :github_latest
   end
 
+  depends_on "ffmpeg"
   depends_on "node"
 
   def install

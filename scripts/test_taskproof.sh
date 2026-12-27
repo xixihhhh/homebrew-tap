@@ -11,8 +11,8 @@ test "${#sums[@]}" -eq 2
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 cd "$tmp"
-curl --retry 3 -fsSL "${urls[0]}" -o taskproof.tgz
-curl --retry 3 -fsSL "${urls[1]}" -o package-lock.json
+curl --retry 5 --retry-all-errors -fsSL "${urls[0]}" -o taskproof.tgz
+curl --retry 5 --retry-all-errors -fsSL "${urls[1]}" -o package-lock.json
 printf '%s  %s\n' "${sums[0]}" taskproof.tgz "${sums[1]}" package-lock.json | shasum -a 256 -c -
 tar -xzf taskproof.tgz
 mv package-lock.json package/

@@ -1,8 +1,8 @@
 class Nodereel < Formula
   desc "Local-first multimodal node workflow OS, SQLite CAS engine & MCP"
   homepage "https://xixihhhh.github.io/nodereel/"
-  url "https://github.com/xixihhhh/nodereel/releases/download/v0.2.0/nodereel-0.2.0.tgz"
-  sha256 "7076acbaf8400714456f40b95aa43a2ed4c3fdfd527d2c4025dd9d4a057c4368"
+  url "https://github.com/xixihhhh/nodereel/releases/download/v0.3.0/nodereel-0.3.0.tgz"
+  sha256 "b1f9b781621ee5f693288efbb1a275ea4019269a084739d376ca238f6141a4c3"
   license "MIT"
 
   livecheck do

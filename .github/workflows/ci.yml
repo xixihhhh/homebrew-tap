@@ -10,7 +10,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Validate all formula and cask files
         run: |
           for file in Formula/*.rb Casks/*.rb; do ruby -c "$file"; done
@@ -18,9 +20,35 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/check_releases.py
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           package-manager-cache: false
       - name: Test the TaskProof dependency lock in a clean directory
         run: bash scripts/test_taskproof.sh
+
+  install:
+    if: github.event_name != 'pull_request'
+    needs: check
+    runs-on: macos-latest
+    timeout-minutes: 35
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install and test the formulas from this checkout
+        run: |
+          set -euo pipefail
+          brew tap xixihhhh/tap "$GITHUB_WORKSPACE"
+          test "$(git -C "$(brew --repository xixihhhh/tap)" rev-parse HEAD)" = "$GITHUB_SHA"
+          for file in Formula/*.rb; do
+            formula="xixihhhh/tap/$(basename "$file" .rb)"
+            brew install --formula "$formula"
+            brew test "$formula"
+          done
+      - name: Load both desktop casks with the installed Homebrew
+        run: brew info --cask --json=v2 xixihhhh/tap/clipforge xixihhhh/tap/hotclip
