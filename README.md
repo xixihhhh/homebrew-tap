@@ -68,12 +68,15 @@ brew uninstall --cask xixihhhh/tap/hotclip
 
 Run only the command you need. The examples remove the package without requesting a purge of local projects.
 
-The [release workflow](.github/workflows/sync-releases.yml) tracks [formulas](scripts/sync_formulas.py) and [casks](scripts/sync_casks.py). The [verification workflow](.github/workflows/ci.yml) checks Ruby syntax and compares all published download URLs and hashes against their tagged release assets. To review locally, run these from the repository root.
+The [release workflow](.github/workflows/sync-releases.yml) tracks [formulas](scripts/sync_formulas.py) and [casks](scripts/sync_casks.py). The [verification workflow](.github/workflows/ci.yml) checks Ruby syntax and compares all published download URLs and hashes against their tagged release assets. TaskProof installs its runtime dependencies from the SHA-256-pinned [lockfile for v0.1.0](https://github.com/xixihhhh/taskproof/blob/v0.1.0/package-lock.json). Homebrew passes its standard local npm flags, including the minimum release age for version selection and disabled install scripts. npm ci uses the exact versions and integrity hashes already recorded in the lockfile. The age filter does not reselect those pinned versions. The smoke test runs the invitation example in a temporary directory.
+
+TaskProof 使用同一发行标签下的依赖锁文件，校验文件摘要并按锁定版本安装，保留 Homebrew 的依赖选择参数。安装时不会从版本范围重新挑选依赖。可在仓库根目录执行以下检查。
 
 ```sh
 python3 scripts/sync_formulas.py --dry-run --no-download-fallback
 python3 scripts/sync_casks.py --dry-run --no-download-fallback
 python3 scripts/check_releases.py
+bash scripts/test_taskproof.sh
 brew style Formula/*.rb Casks/*.rb
 ```
 

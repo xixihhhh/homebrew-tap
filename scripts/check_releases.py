@@ -10,7 +10,8 @@ import time
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMULAS = runpy.run_path(str(ROOT / "scripts/sync_formulas.py"))["TARGETS"]
+FORMULA_SYNC = runpy.run_path(str(ROOT / "scripts/sync_formulas.py"))
+FORMULAS = FORMULA_SYNC["TARGETS"]
 CASKS = runpy.run_path(str(ROOT / "scripts/sync_casks.py"))["TARGETS"]
 
 
@@ -45,9 +46,15 @@ def verify(target, kind):
     matches = re.findall(r'^\s*url "([^"]+)"', text, re.M)
     checksums = re.findall(r'^\s*sha256 "([0-9a-f]{64})"', text, re.M)
     names = [p["asset_template"] for p in target["platforms"]] if "platforms" in target else [target["asset_template"]]
-    if not len(matches) == len(checksums) == len(names):
+    expected_count = len(names) + int(target.get("npm_lock", False))
+    if not len(matches) == len(checksums) == expected_count:
         raise ValueError(f"{slug}: missing URL or digest")
     tag = re.search(r'/releases/download/(v[0-9.]+)/', matches[0])[1]
+    if target.get("npm_lock"):
+        expected = FORMULA_SYNC["npm_lock"](target["repo"], tag)
+        if (matches.pop(), checksums.pop()) != expected:
+            raise ValueError(f"{slug}: dependency lock does not match the release tag")
+        print(slug, tag, "npm lock verified")
     if version and tag != "v" + version[1]:
         raise ValueError(f"{slug}: tag disagrees with version")
     wanted = {f"https://github.com/xixihhhh/{slug}/releases/download/{tag}/" + f.format(version=tag[1:]) for f in names}

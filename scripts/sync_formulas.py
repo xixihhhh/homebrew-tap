@@ -33,6 +33,7 @@ TARGETS = [
         "repo": "xixihhhh/taskproof",
         "checksums_asset": "SHA256SUMS",
         "asset_template": "taskproof-{version}.tgz",
+        "npm_lock": True,
     },
     {
         "formula": "revcut",
@@ -202,11 +203,31 @@ def update_multi_platform_formula(
     return True, old_version
 
 
+def npm_lock(repo: str, tag: str) -> Tuple[str, str]:
+    """Use the dependency graph committed alongside this release, including integrity pins."""
+    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+        raise ValueError(f"Unexpected npm lock tag: {tag}")
+    url = f"https://raw.githubusercontent.com/{repo}/{tag}/package-lock.json"
+    raw = fetch_text(url)
+    lock = json.loads(raw)
+    packages = lock["packages"]
+    if packages[""]["name"] != repo.split("/")[-1] or packages[""]["version"] != tag[1:]:
+        raise ValueError(f"Wrong lockfile project or version at {url}")
+    for name, entry in packages.items():
+        if name and not entry.get("dev") and (
+            not entry.get("resolved", "").startswith("https://registry.npmjs.org/")
+            or not entry.get("integrity", "").startswith("sha512-")
+        ):
+            raise ValueError(f"Missing locked npm origin or integrity for {name}")
+    return url, hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 def update_npm_tarball_formula(
     path: Path,
     new_url: str,
     new_sha: str,
     dry_run: bool,
+    lock: Optional[Tuple[str, str]] = None,
 ) -> Tuple[bool, str]:
     content = path.read_text(encoding="utf-8")
     url_match = re.search(r'^(\s*url\s+")([^"]+)(")', content, flags=re.MULTILINE)
@@ -228,6 +249,15 @@ def update_npm_tarball_formula(
     )
     if count != 1:
         raise RuntimeError(f"Could not locate .tgz url/sha256 block in {path}")
+    if lock:
+        lock_url, lock_sha = lock
+        updated, count = re.subn(
+            r'(resource "npm-lock" do\s+url ")[^"]+("\s+sha256 ")[0-9a-f]{64}(")',
+            rf"\g<1>{lock_url}\g<2>{lock_sha}\g<3>",
+            updated,
+        )
+        if count != 1:
+            raise RuntimeError(f"Expected one npm-lock resource in {path}")
 
     if updated == content:
         return False, old_version
@@ -308,7 +338,8 @@ def main() -> int:
             )
             download_url = f"https://github.com/{repo}/releases/download/{tag}/{expected_name}"
             changed, old_ver = update_npm_tarball_formula(
-                formula_path, download_url, sha256, dry_run=args.dry_run
+                formula_path, download_url, sha256, dry_run=args.dry_run,
+                lock=npm_lock(repo, tag) if target.get("npm_lock") else None,
             )
         else:
             platform_updates: Dict[str, Tuple[str, str]] = {}

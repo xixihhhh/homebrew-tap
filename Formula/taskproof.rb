@@ -12,9 +12,16 @@ class Taskproof < Formula
 
   depends_on "node"
 
+  resource "npm-lock" do
+    url "https://raw.githubusercontent.com/xixihhhh/taskproof/v0.1.0/package-lock.json"
+    sha256 "d9aa11878b4a535a9016c9eb5537ff3ed3ec0162443154276e7e636e8b54b11b"
+  end
+
   def install
-    system "npm", "install", *std_npm_args
-    bin.install_symlink libexec.glob("bin/*")
+    resource("npm-lock").stage buildpath
+    system "npm", "ci", "--omit=dev", *std_npm_args(prefix: false)
+    libexec.install "dist", "examples", "node_modules", "package.json", "skills", "src"
+    bin.install_symlink libexec/"dist/src/cli/index.js" => "taskproof"
   end
 
   test do
