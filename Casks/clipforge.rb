@@ -1,8 +1,8 @@
 cask "clipforge" do
   arch arm: "arm64"
 
-  version "0.15.0"
-  sha256 "b4b45d16b20e7b4e7f0aca8140e85f3933b1cc3ff036a141b8900ff2d9faec56"
+  version "0.15.1"
+  sha256 "30a0274fd0faf0343afd0b6e7621e2ec13edbcac981d5a8070b57e80d07d491d"
 
   url "https://github.com/xixihhhh/clipforge/releases/download/v#{version}/ClipForge-#{version}-#{arch}.dmg"
   name "ClipForge"
@@ -31,6 +31,6 @@ cask "clipforge" do
   caveats <<~EOS
     This release has no verified Apple notarization.
     Check the release source and the DMG SHA-256 before opening the app.
-    If Gatekeeper blocks launch, review the warning before proceeding.
+    If Gatekeeper blocks launch, stop and check the publisher and source.
   EOS
 end

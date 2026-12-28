@@ -1,8 +1,8 @@
 cask "hotclip" do
   arch arm: "arm64"
 
-  version "0.41.1"
-  sha256 "2340e211706a102df30f111225bcbfa9f011e94bc28cd46fbb59d99a7ebcb8a7"
+  version "0.41.2"
+  sha256 "c74431584d485dcca2123f88c7d5b3ba0e1e1105388dd57cd198442976ecebab"
 
   url "https://github.com/xixihhhh/hotclip/releases/download/v#{version}/HotClip-#{version}-mac-#{arch}.dmg"
   name "HotClip"
@@ -31,6 +31,6 @@ cask "hotclip" do
   caveats <<~EOS
     This release has no verified Apple notarization.
     Check the release source and the DMG SHA-256 before opening the app.
-    If Gatekeeper blocks launch, review the warning before proceeding.
+    If Gatekeeper blocks launch, stop and check the publisher and source.
   EOS
 end

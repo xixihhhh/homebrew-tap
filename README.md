@@ -2,19 +2,40 @@
 
 [Studio](https://xixihhhh.github.io/) · [中文目录](https://xixihhhh.github.io/zh.html) · [Windows packages](https://github.com/xixihhhh/scoop-bucket)
 
-Install an individual command with its [fully qualified tap name](https://docs.brew.sh/Taps). Try a local agent task in an empty directory.
+Use the [fully qualified tap name](https://docs.brew.sh/Taps) to install an individual tool.
+
+## Check a timeline · 核对时间线
+
+[Compare 13 public ASWF OTIO samples](https://xixihhhh.github.io/cutbridge/otio-benchmark.html) in a browser. For a local check, run these commands from an empty directory.
+
+```sh
+brew install xixihhhh/tap/cutbridge
+cutbridge convert --example hotclip --to fcpxml -o handoff.fcpxml
+cutbridge inspect --example hotclip --to manifest --check-media --fail-on-red --json
+```
+
+Expect two clips and two titles in `handoff.fcpxml`. The last command deliberately exits 1. The example references a recording that is absent. Use the media check on trusted timelines.
+
+样例自带剪辑数据，未附原片。转换结果包含两段画面和两条字幕，最后一条命令会报缺片并返回 1。只对可信工程检查本机媒体。
+
+<details>
+<summary>More examples · 权限验证和多语配音</summary>
+
+Try a local agent task in an empty directory.
 
 ```sh
 brew install xixihhhh/tap/taskproof
 taskproof demo
 ```
 
-TaskProof compares the requested viewer role with the stored permission. For a multilingual editing sample, run the following and inspect `lesson/plan.json` before confirming any replacement recordings.
+TaskProof compares the requested viewer role with the stored permission. For a multilingual editing sample, inspect `lesson/plan.json` before confirming any replacement recordings.
 
 ```sh
 brew install xixihhhh/tap/revcut
 revcut demo --out lesson
 ```
+
+</details>
 
 ## Eight formulas for macOS and Linux · 八个命令行工具
 
@@ -24,7 +45,7 @@ revcut demo --out lesson
 | [revcut](Formula/revcut.rb) | [0.3.0](https://github.com/xixihhhh/revcut/releases/tag/v0.3.0) | Review dialogue and mix music and effects · 复核多语台词和闪避混音 |
 | [nodereel](Formula/nodereel.rb) | [0.4.0](https://github.com/xixihhhh/nodereel/releases/tag/v0.4.0) | Run a local template or check a ComfyUI graph · 试跑模板，预检 ComfyUI 工作流 |
 | [screenforge](Formula/screenforge.rb) | [0.4.0](https://github.com/xixihhhh/screenforge/releases/tag/v0.4.0) | Frame a demo and check encoder and voice levels · 核对录屏编码器与人声音量 |
-| [cutbridge](Formula/cutbridge.rb) | [0.6.0](https://github.com/xixihhhh/cutbridge/releases/tag/v0.6.0) | Open the audio sync report and export markers · 查看音画同步报告并导出标记 |
+| [cutbridge](Formula/cutbridge.rb) | [0.6.1](https://github.com/xixihhhh/cutbridge/releases/tag/v0.6.1) | Convert a sample and flag missing media · 互转样例并查缺片 |
 | [muxgate](Formula/muxgate.rb) | [0.6.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.6.0) | Simulate a media job and pause new submissions · 模拟媒体任务，暂停新订单 |
 | [mcptape](Formula/mcptape.rb) | [0.4.0](https://github.com/xixihhhh/mcptape/releases/tag/v0.4.0) | Export OTLP spans and compare prompt prefixes · 导出 OTLP 记录，定位前缀差异 |
 | [uiproof](Formula/uiproof.rb) | [0.4.0](https://github.com/xixihhhh/uiproof/releases/tag/v0.4.0) | Compare themes and check layout shifts · 对照明暗主题与布局偏移 |
@@ -41,8 +62,8 @@ brew install xixihhhh/tap/taskproof xixihhhh/tap/revcut xixihhhh/tap/nodereel xi
 
 | Cask | Release | Package |
 | --- | --- | --- |
-| [clipforge](Casks/clipforge.rb) | [0.15.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.15.0) | ClipForge-0.15.0-arm64.dmg |
-| [hotclip](Casks/hotclip.rb) | [0.41.1](https://github.com/xixihhhh/hotclip/releases/tag/v0.41.1) | HotClip-0.41.1-mac-arm64.dmg |
+| [clipforge](Casks/clipforge.rb) | [0.15.1](https://github.com/xixihhhh/clipforge/releases/tag/v0.15.1) | ClipForge-0.15.1-arm64.dmg |
+| [hotclip](Casks/hotclip.rb) | [0.41.2](https://github.com/xixihhhh/hotclip/releases/tag/v0.41.2) | HotClip-0.41.2-mac-arm64.dmg |
 
 ```sh
 brew install --cask xixihhhh/tap/clipforge xixihhhh/tap/hotclip
@@ -53,8 +74,8 @@ Apple Developer ID notarization has not been verified for these builds. A matchi
 这两款桌面包尚未核实 Apple 开发者公证。手动下载时，在文件所在目录计算 SHA-256，逐字对照上表对应的 Cask 和发布页。摘要不符请停止安装。系统警告需要单独核查，勿批量移除隔离标记。
 
 ```sh
-shasum -a 256 ClipForge-0.15.0-arm64.dmg
-shasum -a 256 HotClip-0.41.1-mac-arm64.dmg
+shasum -a 256 ClipForge-0.15.1-arm64.dmg
+shasum -a 256 HotClip-0.41.2-mac-arm64.dmg
 ```
 
 ## Maintenance · 维护
@@ -70,13 +91,21 @@ Run only the command you need. The examples remove the package without requestin
 
 The [release workflow](.github/workflows/sync-releases.yml) tracks [formulas](scripts/sync_formulas.py) and [casks](scripts/sync_casks.py). The [verification workflow](.github/workflows/ci.yml) checks Ruby syntax and compares all published download URLs and hashes against their tagged release assets. TaskProof installs its runtime dependencies from the SHA-256-pinned [lockfile for v0.3.0](https://github.com/xixihhhh/taskproof/blob/v0.3.0/package-lock.json). Homebrew passes its standard local npm flags, including the minimum release age for version selection and disabled install scripts. npm ci uses the exact versions and integrity hashes already recorded in the lockfile. The age filter does not reselect those pinned versions. The smoke test runs the invitation example in a temporary directory.
 
-TaskProof 使用同一发行标签下的依赖锁文件，校验文件摘要并按锁定版本安装，保留 Homebrew 的依赖选择参数。安装时不会从版本范围重新挑选依赖。可在仓库根目录执行以下检查。
+TaskProof 使用同一发行标签下的依赖锁文件，校验文件摘要并按锁定版本安装，保留 Homebrew 的依赖选择参数。安装时不会从版本范围重新挑选依赖。在仓库根目录执行以下脚本。
 
 ```sh
 python3 scripts/sync_formulas.py --dry-run --no-download-fallback
 python3 scripts/sync_casks.py --dry-run --no-download-fallback
 python3 scripts/check_releases.py
 bash scripts/test_taskproof.sh
+```
+
+Run `brew style` inside the installed tap so Homebrew applies its Formula and Cask rules. Check that the tap’s commit matches the revision under review.
+
+在已安装的 Tap 目录里执行样式检查，先核对提交号。普通目录可能套用通用 Ruby 规则。
+
+```sh
+cd "$(brew --repository xixihhhh/tap)" && git rev-parse HEAD
 brew style Formula/*.rb Casks/*.rb
 ```
 
