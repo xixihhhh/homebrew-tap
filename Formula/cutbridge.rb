@@ -1,8 +1,8 @@
 class Cutbridge < Formula
   desc "Convert editing timelines and report missing media and conversion losses"
   homepage "https://xixihhhh.github.io/cutbridge/"
-  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.6.1/cutbridge-0.6.1.tgz"
-  sha256 "3fef668ffabf28a6a5ace4d13d7b21a246582ac88ef364a7f8b3fd3110d3dfac"
+  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.7.0/cutbridge-0.7.0.tgz"
+  sha256 "24422019419857e77f910c98a81119bf78bb8319ca1cd3b6d8c47da46d39afeb"
   license "MIT"
 
   livecheck do
@@ -20,6 +20,13 @@ class Cutbridge < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/cutbridge --version")
+
+    matrix = JSON.parse(shell_output("#{bin}/cutbridge conformance run --json"))
+    assert_equal "cutbridge.conformance.v1", matrix.fetch("schema")
+    assert_equal version.to_s, matrix.fetch("version")
+    assert_equal 0, matrix.fetch("errors")
+    assert_operator matrix.dig("summary", "total"), :>=, 50
+    assert_equal matrix.dig("summary", "total"), matrix.fetch("cases").length
 
     output = testpath/"handoff.fcpxml"
     system bin/"cutbridge", "convert", "--example", "hotclip", "--to", "fcpxml", "-o", output
