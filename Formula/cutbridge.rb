@@ -1,8 +1,8 @@
 class Cutbridge < Formula
   desc "Convert editing timelines and report missing media and conversion losses"
   homepage "https://xixihhhh.github.io/cutbridge/"
-  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.7.1/cutbridge-0.7.1.tgz"
-  sha256 "a42c2e96cab721c4ba375e88c1c5d9fdb33a90fb3c8f96d931a8a38f508691a6"
+  url "https://github.com/xixihhhh/cutbridge/releases/download/v0.8.0/cutbridge-0.8.0.tgz"
+  sha256 "f6776134922810a81a46fdaf0ceb702b1d5e99ea061505244e36ddddc26b0bd0"
   license "MIT"
 
   livecheck do

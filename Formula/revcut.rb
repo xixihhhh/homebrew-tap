@@ -1,8 +1,8 @@
 class Revcut < Formula
   desc "Merge subtitle and dub revisions across multilingual timelines"
   homepage "https://xixihhhh.github.io/revcut/"
-  url "https://github.com/xixihhhh/revcut/releases/download/v0.3.0/revcut-0.3.0.tgz"
-  sha256 "282077140b528b044fd20e890a50cb29837c8d74770a0b3b5f7df22e0bcf10c5"
+  url "https://github.com/xixihhhh/revcut/releases/download/v0.4.0/revcut-0.4.0.tgz"
+  sha256 "246547d3fe585a9653fadd4d1490f6360301690f585849f8ddf9f43f999dd1fa"
   license "MIT"
 
   livecheck do

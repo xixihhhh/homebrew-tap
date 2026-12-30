@@ -1,8 +1,8 @@
 cask "clipforge" do
   arch arm: "arm64"
 
-  version "0.17.0"
-  sha256 "01b927991ef5d217fc0b50fa016f4dcda5dc01c82201bafee61870eaacf62617"
+  version "0.18.0"
+  sha256 "798ac36c429ff803edf103045dabf1c5d9d9b35c74bdeab9db572a111da5b426"
 
   url "https://github.com/xixihhhh/clipforge/releases/download/v#{version}/ClipForge-#{version}-#{arch}.dmg"
   name "ClipForge"
