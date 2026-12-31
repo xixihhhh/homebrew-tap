@@ -1,7 +1,7 @@
 class Muxgate < Formula
   desc "Async multimodal media gateway for AI video, image, and audio models"
   homepage "https://xixihhhh.github.io/muxgate/"
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
 
   livecheck do
@@ -11,23 +11,23 @@ class Muxgate < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/xixihhhh/muxgate/releases/download/v0.6.0/muxgate_0.6.0_darwin_arm64.tar.gz"
-      sha256 "acd35efbeddb1898b41b36d67bd433dc3a00037c1c75d2e86b6a7f3382a0fb16"
+      url "https://github.com/xixihhhh/muxgate/releases/download/v0.7.0/muxgate_0.7.0_darwin_arm64.tar.gz"
+      sha256 "29d02807330cb2cec158903c5725d22b380f398ec8cfd28a7eb1b043fc73f539"
     end
     on_intel do
-      url "https://github.com/xixihhhh/muxgate/releases/download/v0.6.0/muxgate_0.6.0_darwin_amd64.tar.gz"
-      sha256 "a6d77297636f9e6a9ae0aa00061e6db0662d0395ce0721e65176e554998a57da"
+      url "https://github.com/xixihhhh/muxgate/releases/download/v0.7.0/muxgate_0.7.0_darwin_amd64.tar.gz"
+      sha256 "016fc8b69f58ceb5f8f9d6e21daf99cd30b4d5a508cdce80d7780505a4d559d2"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/xixihhhh/muxgate/releases/download/v0.6.0/muxgate_0.6.0_linux_arm64.tar.gz"
-      sha256 "9469abfa0c78da86a77d092c00b5f07fe62ddce1fa8b14d1d3230f0cf3cdb450"
+      url "https://github.com/xixihhhh/muxgate/releases/download/v0.7.0/muxgate_0.7.0_linux_arm64.tar.gz"
+      sha256 "d008fedf70eae2e1ef3fdd0b76274a2d68d979089d77216dea7b907ee57c6113"
     end
     on_intel do
-      url "https://github.com/xixihhhh/muxgate/releases/download/v0.6.0/muxgate_0.6.0_linux_amd64.tar.gz"
-      sha256 "325cc84149459f76db1eaf4eae7aa9a9d48537e1989f00b50b41358dcda7d9b9"
+      url "https://github.com/xixihhhh/muxgate/releases/download/v0.7.0/muxgate_0.7.0_linux_amd64.tar.gz"
+      sha256 "f5e7e97054ad6a4f58bc04e6e6d381ac3776c486702c55794415dec1b631b599"
     end
   end
 

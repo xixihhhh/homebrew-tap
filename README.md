@@ -44,10 +44,10 @@ revcut demo --out lesson
 | --- | --- | --- |
 | [taskproof](Formula/taskproof.rb) | [0.3.0](https://github.com/xixihhhh/taskproof/releases/tag/v0.3.0) | Embed a challenge and inspect the saved result · 嵌入实训卡片，核对保存结果 |
 | [revcut](Formula/revcut.rb) | [0.4.0](https://github.com/xixihhhh/revcut/releases/tag/v0.4.0) | Fit multilingual dub durations (`revcut fit`) and mix M&E · 多语配音时长拟合与闪避混音 |
-| [nodereel](Formula/nodereel.rb) | [0.5.0](https://github.com/xixihhhh/nodereel/releases/tag/v0.5.0) | Sweep parameter matrices, profile flamegraphs and export `.nodereel.zip` · 参数扫参、火焰图与便携工作流包 |
+| [nodereel](Formula/nodereel.rb) | [0.6.0](https://github.com/xixihhhh/nodereel/releases/tag/v0.6.0) | Sweep 2026-12 video models (Seedance 2.6, MAGI-2.5, Muse Video 2), preflight ComfyUI LTX-2/Wan 2.6+ and export `.nodereel.zip` · 2026-12 模型扫参、ComfyUI LTX-2 预检与便携工作流包 |
 | [screenforge](Formula/screenforge.rb) | [0.5.0](https://github.com/xixihhhh/screenforge/releases/tag/v0.5.0) | Add studio bezels, velocity 3D tilt and keystroke HUD (`screenforge present`) · 工作室边框、3D 倾斜与快捷键 HUD |
 | [cutbridge](Formula/cutbridge.rb) | [0.8.0](https://github.com/xixihhhh/cutbridge/releases/tag/v0.8.0) | Convert, diagnose and explicitly repair timelines (`cutbridge repair`) · 互转、查缺片与显式工程修补 |
-| [muxgate](Formula/muxgate.rb) | [0.6.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.6.0) | Simulate a media job and pause new submissions · 模拟媒体任务，暂停新订单 |
+| [muxgate](Formula/muxgate.rb) | [0.7.0](https://github.com/xixihhhh/muxgate/releases/tag/v0.7.0) | Inspect the 42-model 2026-12 catalog (`muxgate catalog`), estimate costs and simulate jobs · 42 模型计价目录、停服迁移提示与本地模拟账本 |
 | [mcptape](Formula/mcptape.rb) | [0.4.0](https://github.com/xixihhhh/mcptape/releases/tag/v0.4.0) | Export OTLP spans and compare prompt prefixes · 导出 OTLP 记录，定位前缀差异 |
 | [uiproof](Formula/uiproof.rb) | [0.4.0](https://github.com/xixihhhh/uiproof/releases/tag/v0.4.0) | Compare themes and check layout shifts · 对照明暗主题与布局偏移 |
 
@@ -63,8 +63,8 @@ brew install xixihhhh/tap/taskproof xixihhhh/tap/revcut xixihhhh/tap/nodereel xi
 
 | Cask | Release | Package |
 | --- | --- | --- |
-| [clipforge](Casks/clipforge.rb) | [0.18.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.18.0) | ClipForge-0.18.0-arm64.dmg |
-| [hotclip](Casks/hotclip.rb) | [0.43.0](https://github.com/xixihhhh/hotclip/releases/tag/v0.43.0) | HotClip-0.43.0-mac-arm64.dmg |
+| [clipforge](Casks/clipforge.rb) | [0.19.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.19.0) | ClipForge-0.19.0-arm64.dmg |
+| [hotclip](Casks/hotclip.rb) | [0.43.1](https://github.com/xixihhhh/hotclip/releases/tag/v0.43.1) | HotClip-0.43.1-mac-arm64.dmg |
 
 ```sh
 brew install --cask xixihhhh/tap/clipforge xixihhhh/tap/hotclip
@@ -75,8 +75,8 @@ Apple Developer ID notarization has not been verified for these builds. A matchi
 这两款桌面包尚未核实 Apple 开发者公证。手动下载时，在文件所在目录计算 SHA-256，逐字对照上表对应的 Cask 和发布页。摘要不符请停止安装。系统警告需要单独核查，勿批量移除隔离标记。
 
 ```sh
-shasum -a 256 ClipForge-0.18.0-arm64.dmg
-shasum -a 256 HotClip-0.43.0-mac-arm64.dmg
+shasum -a 256 ClipForge-0.19.0-arm64.dmg
+shasum -a 256 HotClip-0.43.1-mac-arm64.dmg
 ```
 
 ## Maintenance · 维护
