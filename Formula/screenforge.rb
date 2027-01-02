@@ -1,8 +1,8 @@
 class Screenforge < Formula
   desc "Cross-platform screen studio with spring auto-zoom NLE, FFmpeg & MCP"
   homepage "https://xixihhhh.github.io/screenforge/"
-  url "https://github.com/xixihhhh/screenforge/releases/download/v0.5.0/screenforge-0.5.0.tgz"
-  sha256 "b561bf9edb723e247b0cbf160654753fb416848d69893a1dddb9e25cd2f56141"
+  url "https://github.com/xixihhhh/screenforge/releases/download/v0.5.1/screenforge-0.5.1.tgz"
+  sha256 "c077359f99ddc710d740c9f6d42814305b1e655431abd3f81be4212ab48b0d21"
   license "MIT"
 
   livecheck do

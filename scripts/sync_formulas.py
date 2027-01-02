@@ -3,7 +3,8 @@
 
 Supports both multi-platform binary formulas (e.g. xixihhhh/muxgate) and
 single-tarball Node CLI formulas (xixihhhh/nodereel, xixihhhh/screenforge,
-xixihhhh/mcptape, xixihhhh/uiproof, xixihhhh/cutbridge, xixihhhh/taskproof, xixihhhh/revcut).
+xixihhhh/mcptape, xixihhhh/uiproof, xixihhhh/cutbridge, xixihhhh/taskproof,
+xixihhhh/revcut, xixihhhh/beatdeck, xixihhhh/cutstudio).
 
 Zero third-party dependencies. Reads the configured SHA256SUMS or SHA256SUMS.txt file when present,
 falling back to GitHub Release asset `digest` (sha256:...) or streaming download.
@@ -85,6 +86,20 @@ TARGETS = [
         "kind": "npm-tarball",
         "repo": "xixihhhh/cutbridge",
         "asset_template": "cutbridge-{version}.tgz",
+    },
+    {
+        "formula": "beatdeck",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/beatdeck",
+        "checksums_asset": "SHA256SUMS.txt",
+        "asset_template": "beatdeck-{version}.tgz",
+    },
+    {
+        "formula": "cutstudio",
+        "kind": "npm-tarball",
+        "repo": "xixihhhh/cutstudio",
+        "checksums_asset": "SHA256SUMS.txt",
+        "asset_template": "cutstudio-{version}.tgz",
     },
 ]
 
