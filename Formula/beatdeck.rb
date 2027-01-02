@@ -1,8 +1,8 @@
 class Beatdeck < Formula
-  desc "Audio-beat-driven motion video engine, 8 templates & MCP"
+  desc "Audio-beat-driven motion video engine, 12 templates & MCP"
   homepage "https://xixihhhh.github.io/beatdeck/"
-  url "https://github.com/xixihhhh/beatdeck/releases/download/v0.1.0/beatdeck-0.1.0.tgz"
-  sha256 "aaa89cd35fb018c4589f95aabbe7157f34af99044aaad57127bae591b04a68cb"
+  url "https://github.com/xixihhhh/beatdeck/releases/download/v0.2.0/beatdeck-0.2.0.tgz"
+  sha256 "19d1c35f314127c18fe8ed554e979dbdbc634feed35ab338a53e4d7dec9d34cd"
   license "MIT"
 
   livecheck do
@@ -21,6 +21,6 @@ class Beatdeck < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/beatdeck --version")
     templates = JSON.parse(shell_output("#{bin}/beatdeck templates --json"))
-    assert_operator templates.length, :>=, 8
+    assert_operator templates.length, :>=, 12
   end
 end

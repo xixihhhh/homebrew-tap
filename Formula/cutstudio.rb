@@ -1,8 +1,8 @@
 class Cutstudio < Formula
-  desc "Unified 6-stage AI video orchestrator, NLE studio & MCP"
+  desc "WebGPU + WebCodecs 4K browser NLE, Live AI MCP bridge & 14 tools"
   homepage "https://xixihhhh.github.io/cutstudio/"
-  url "https://github.com/xixihhhh/cutstudio/releases/download/v0.1.0/cutstudio-0.1.0.tgz"
-  sha256 "47bd38ff4ca0f18b52ca800a34c0d88ddd23a9339e7f3b15d8c11b4fc01b988f"
+  url "https://github.com/xixihhhh/cutstudio/releases/download/v1.0.0/cutstudio-1.0.0.tgz"
+  sha256 "f27b65c5b690bc9f2c60265e3caf22d3b2cec01eff1a8a8ad43877b03806262f"
   license "MIT"
 
   livecheck do

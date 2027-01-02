@@ -1,8 +1,8 @@
 class Mcptape < Formula
-  desc "Token-Diet proxy, Config Doctor, policy firewall & DevTools for MCP"
+  desc "12-rule MCP security firewall, SkillGate auditor, proxy & DevTools"
   homepage "https://xixihhhh.github.io/mcptape/"
-  url "https://github.com/xixihhhh/mcptape/releases/download/v0.6.0/mcptape-0.6.0.tgz"
-  sha256 "b64912efec735193560210eb7b2711cc9c2ab32dcbae1a1936868ed1633dc293"
+  url "https://github.com/xixihhhh/mcptape/releases/download/v0.7.0/mcptape-0.7.0.tgz"
+  sha256 "bf885c44d33af3d75a027561f2d60276e16c413aa1a627213765012676928c53"
   license "MIT"
 
   livecheck do

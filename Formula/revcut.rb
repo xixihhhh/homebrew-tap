@@ -1,8 +1,8 @@
 class Revcut < Formula
-  desc "Merge subtitle and dub revisions across multilingual timelines"
+  desc "Merge subtitle and dub revisions with CutBridge patch export"
   homepage "https://xixihhhh.github.io/revcut/"
-  url "https://github.com/xixihhhh/revcut/releases/download/v0.4.1/revcut-0.4.1.tgz"
-  sha256 "8fe8249d4693ae49b01b57a8b8ede6ba8ece45167d52c23697ff47945302f12f"
+  url "https://github.com/xixihhhh/revcut/releases/download/v0.5.0/revcut-0.5.0.tgz"
+  sha256 "92c4ea0be34af87dcb3258940d2a2ba231dec89b123d1fa384ec788420648dd7"
   license "MIT"
 
   livecheck do
