@@ -1,8 +1,8 @@
 class Orbitreel < Formula
   desc "Zero-Blender 3D product launch & keyframe camera choreography studio"
   homepage "https://xixihhhh.github.io/orbitreel/"
-  url "https://github.com/xixihhhh/orbitreel/releases/download/v0.1.0/orbitreel-0.1.0.tgz"
-  sha256 "9995848399568faa0a86602bd8619e1434572065f486959b87d74b1a3b692c5b"
+  url "https://github.com/xixihhhh/orbitreel/releases/download/v0.2.0/orbitreel-0.2.0.tgz"
+  sha256 "4391a5f63bbe9e891de32d6a3183027134edff82cddfcd513fa1a2048a35f536"
   license "MIT"
 
   livecheck do

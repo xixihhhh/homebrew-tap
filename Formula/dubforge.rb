@@ -1,8 +1,8 @@
 class Dubforge < Formula
   desc "Local video translation, voice-cloning refs, lip-sync dubbing & MCP"
   homepage "https://xixihhhh.github.io/dubforge/"
-  url "https://github.com/xixihhhh/dubforge/releases/download/v0.1.0/dubforge-0.1.0.tgz"
-  sha256 "a69a936378da16a70aa44ec13d0fcee12a99fdf9c5e9f5e409b5aeb55a36cea9"
+  url "https://github.com/xixihhhh/dubforge/releases/download/v0.2.0/dubforge-0.2.0.tgz"
+  sha256 "115fb9b8536fff8f2a4037c8d265e8c8728a69daeaee2a4ed61f6112dddff7cd"
   license "MIT"
 
   livecheck do
