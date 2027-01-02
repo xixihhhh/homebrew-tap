@@ -44,11 +44,11 @@ revcut demo --out lesson
 | --- | --- | --- |
 | [taskproof](Formula/taskproof.rb) | [0.3.0](https://github.com/xixihhhh/taskproof/releases/tag/v0.3.0) | Embed a challenge and inspect the saved result · 嵌入实训卡片，核对保存结果 |
 | [revcut](Formula/revcut.rb) | [0.4.0](https://github.com/xixihhhh/revcut/releases/tag/v0.4.0) | Fit multilingual dub durations (`revcut fit`) and mix M&E · 多语配音时长拟合与闪避混音 |
-| [nodereel](Formula/nodereel.rb) | [0.6.1](https://github.com/xixihhhh/nodereel/releases/tag/v0.6.1) | Sweep 2026-12 video models (HappyWan 45s/70 refs, Seedance 2.6, MAGI-2.5, Muse Video 2), preflight ComfyUI LTX-2/Wan 2.6+ and export `.nodereel.zip` · 2026-12 模型扫参（含 HappyWan 45s/70 参考）、ComfyUI LTX-2 预检与便携工作流包 |
+| [nodereel](Formula/nodereel.rb) | [0.7.0](https://github.com/xixihhhh/nodereel/releases/tag/v0.7.0) | Export DAG C2PA provenance bundles (`nodereel provenance`), sweep 2027-01 models (LTX-2.5, HappyWan, Seedance 2.6, MAGI-2.5) and preflight ComfyUI presets · DAG 级联 C2PA 血统导出、2027-01 模型扫参（含 LTX-2.5）与 ComfyUI 预检 |
 | [screenforge](Formula/screenforge.rb) | [0.5.0](https://github.com/xixihhhh/screenforge/releases/tag/v0.5.0) | Add studio bezels, velocity 3D tilt and keystroke HUD (`screenforge present`) · 工作室边框、3D 倾斜与快捷键 HUD |
-| [cutbridge](Formula/cutbridge.rb) | [0.8.0](https://github.com/xixihhhh/cutbridge/releases/tag/v0.8.0) | Convert, diagnose and explicitly repair timelines (`cutbridge repair`) · 互转、查缺片与显式工程修补 |
-| [muxgate](Formula/muxgate.rb) | [0.7.1](https://github.com/xixihhhh/muxgate/releases/tag/v0.7.1) | Inspect the 44-model 2026-12 catalog (`muxgate catalog`, incl. HappyWan 45s), estimate costs and simulate jobs · 44 模型计价目录（含 HappyWan 45s）、停服迁移提示与本地模拟账本 |
-| [mcptape](Formula/mcptape.rb) | [0.4.0](https://github.com/xixihhhh/mcptape/releases/tag/v0.4.0) | Export OTLP spans and compare prompt prefixes · 导出 OTLP 记录，定位前缀差异 |
+| [cutbridge](Formula/cutbridge.rb) | [0.9.0](https://github.com/xixihhhh/cutbridge/releases/tag/v0.9.0) | Apply reversible `Timeline Patch v1` edits (`cutbridge patch`), verify C2PA provenance (`cutbridge verify-provenance`) and convert/repair timelines · 非破坏性时间线补丁、C2PA 血统验真与多格式互转修补 |
+| [muxgate](Formula/muxgate.rb) | [0.7.2](https://github.com/xixihhhh/muxgate/releases/tag/v0.7.2) | Inspect the 47-model 2027-01 catalog with `license_tier` filtering (incl. LTX-2.5 & HappyWan), estimate costs and simulate jobs · 47 模型目录与商用许可分层（含 LTX-2.5）、估价与本地模拟账本 |
+| [mcptape](Formula/mcptape.rb) | [0.5.0](https://github.com/xixihhhh/mcptape/releases/tag/v0.5.0) | Audit skills offline with SkillGate (`mcptape audit-skill` + SARIF 2.1.0), run `eval-skill`, export OTLP spans and compare prompt prefixes · SkillGate 静态安全审计与评测、OTLP 导出与前缀差异对比 |
 | [uiproof](Formula/uiproof.rb) | [0.4.0](https://github.com/xixihhhh/uiproof/releases/tag/v0.4.0) | Compare themes and check layout shifts · 对照明暗主题与布局偏移 |
 
 The Ruby definitions carry the current package versions and SHA-256 values. MuxGate uses native arm64 or x86_64 binaries. The other seven commands use Node.js. RevCut, CutBridge, ScreenForge and NodeReel also install FFmpeg for local media work. CutBridge uses FFmpeg and ffprobe to check audio in an exported file with `verify-sync`. UIProof needs an available Chromium-based browser for capture.
@@ -63,8 +63,8 @@ brew install xixihhhh/tap/taskproof xixihhhh/tap/revcut xixihhhh/tap/nodereel xi
 
 | Cask | Release | Package |
 | --- | --- | --- |
-| [clipforge](Casks/clipforge.rb) | [0.19.1](https://github.com/xixihhhh/clipforge/releases/tag/v0.19.1) | ClipForge-0.19.1-arm64.dmg |
-| [hotclip](Casks/hotclip.rb) | [0.43.1](https://github.com/xixihhhh/hotclip/releases/tag/v0.43.1) | HotClip-0.43.1-mac-arm64.dmg |
+| [clipforge](Casks/clipforge.rb) | [0.20.0](https://github.com/xixihhhh/clipforge/releases/tag/v0.20.0) | ClipForge-0.20.0-arm64.dmg |
+| [hotclip](Casks/hotclip.rb) | [0.43.2](https://github.com/xixihhhh/hotclip/releases/tag/v0.43.2) | HotClip-0.43.2-mac-arm64.dmg |
 
 ```sh
 brew install --cask xixihhhh/tap/clipforge xixihhhh/tap/hotclip
@@ -75,8 +75,8 @@ Apple Developer ID notarization has not been verified for these builds. A matchi
 这两款桌面包尚未核实 Apple 开发者公证。手动下载时，在文件所在目录计算 SHA-256，逐字对照上表对应的 Cask 和发布页。摘要不符请停止安装。系统警告需要单独核查，勿批量移除隔离标记。
 
 ```sh
-shasum -a 256 ClipForge-0.19.1-arm64.dmg
-shasum -a 256 HotClip-0.43.1-mac-arm64.dmg
+shasum -a 256 ClipForge-0.20.0-arm64.dmg
+shasum -a 256 HotClip-0.43.2-mac-arm64.dmg
 ```
 
 ## Maintenance · 维护

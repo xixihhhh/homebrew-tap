@@ -1,8 +1,8 @@
 cask "hotclip" do
   arch arm: "arm64"
 
-  version "0.43.1"
-  sha256 "ae240c75bf3c3fc8db32af26fc1bc59c45c04695870c8cba94b2214adf920202"
+  version "0.43.2"
+  sha256 "ef5170e2737489b5614b5e451036c2fb4179fc41c21c3b31a289fe6cb96a4694"
 
   url "https://github.com/xixihhhh/hotclip/releases/download/v#{version}/HotClip-#{version}-mac-#{arch}.dmg"
   name "HotClip"
